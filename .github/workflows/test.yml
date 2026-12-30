@@ -2,15 +2,8 @@ name: Android Test
 
 on:
   pull_request:
-    branches: [ "main" ]
-    paths:
-      - 'app/**'
-      - 'test-widgets/**'
-      - '**/*.gradle.kts'
-      - 'gradle/libs.versions.toml'
-      - 'gradle/wrapper/**'
-      - 'settings.gradle.kts'
-      - '.github/workflows/test.yml'
+    branches: [main]
+  workflow_call:
 
 jobs:
   test:
@@ -27,6 +20,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.event_name != 'push' || github.ref != 'refs/heads/main' }}
 
       - name: Enable KVM
         run: |
